@@ -33,6 +33,7 @@ curl -X DELETE localhost:5000/api/notes/1
 
 1. **Install Docker on the Jenkins EC2** (Amazon Linux 2023 shown; use apt on Ubuntu):
    ```bash
+   sudo apt update
    sudo dnf install -y docker git
    sudo systemctl enable --now docker
    sudo usermod -aG docker jenkins
