@@ -4,6 +4,11 @@ from flask import Flask, g, jsonify, redirect, render_template, request, url_for
 
 app = Flask(__name__)
 app.config["DB_PATH"] = os.environ.get("DB_PATH", "data/notes.db")
+app.config["APP_TITLE"] = os.environ.get("APP_TITLE", "Notes")
+
+@app.context_processor
+def inject_title():
+    return {"app_title": app.config["APP_TITLE"]}
 
 
 def get_db():
